@@ -1,0 +1,46 @@
+# Keep this GitHub repo focused on the MindBalance source code.
+# Local FYP documents, archives, reports, and temporary folders stay out of Git.
+/*
+!/Application/
+!/.gitignore
+!/README.md
+
+# Frontend generated/dependency files
+Application/frontend/node_modules/
+Application/frontend/dist/
+Application/frontend/.env
+Application/frontend/.env.*
+
+# Backend secrets, databases, caches, and generated outputs
+Application/backend/.env
+Application/backend/*.db
+Application/backend/*.sqlite
+Application/backend/*.sqlite3
+Application/backend/__pycache__/
+Application/backend/**/__pycache__/
+Application/backend/.pytest_cache/
+Application/backend/outputs/
+Application/backend/ubfc_features.csv
+
+# Large ML checkpoints should be distributed separately or with Git LFS/Releases.
+Application/backend/pretrained_models/*.pt
+Application/backend/pretrained_models/*.pth
+Application/backend/facial_analysis/pretrained_models/**/*.pt
+Application/backend/facial_analysis/pretrained_models/**/*.pth
+
+# Python/Node/editor noise
+*.pyc
+*.pyo
+*.log
+.DS_Store
+Thumbs.db
+.vscode/
+
+# Temporary upstream clones and local archives/docs
+_tmp_aunce_repo/
+_tmp_opengraphau_repo/
+*.zip
+*.docx
+*.pdf
+*.tmp
+~$*

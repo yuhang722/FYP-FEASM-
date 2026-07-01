@@ -1,0 +1,2 @@
+"""Extracted Swin-FER package."""
+

@@ -1,0 +1,689 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  @apply bg-slate-50 text-slate-900;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+.ocean-wave {
+  position: absolute;
+  left: -50%;
+  right: -50%;
+  bottom: 0;
+  height: calc(44% + var(--wave-height));
+  animation: ocean-swell var(--wave-duration) ease-in-out infinite;
+  transform-origin: center bottom;
+}
+
+.ocean-wave-svg {
+  width: 200%;
+  height: 100%;
+  animation: ocean-drift var(--wave-duration) linear infinite;
+  filter: drop-shadow(0 -10px 22px rgba(14, 116, 144, 0.18));
+}
+
+.ocean-wave-fill {
+  fill: rgba(8, 145, 178, 0.76);
+}
+
+.ocean-wave-foam {
+  fill: none;
+  stroke: rgba(240, 253, 250, 0.72);
+  stroke-width: 7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ocean-wave-highlight {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.28);
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ocean-wave-far {
+  bottom: 118px;
+}
+
+.ocean-wave-far .ocean-wave-svg {
+  animation-direction: reverse;
+}
+
+.ocean-wave-far .ocean-wave-fill {
+  fill: rgba(103, 232, 249, 0.36);
+}
+
+.ocean-wave-far .ocean-wave-foam {
+  stroke: rgba(224, 242, 254, 0.36);
+  stroke-width: 4;
+}
+
+.ocean-wave-mid {
+  bottom: 54px;
+}
+
+.ocean-wave-mid .ocean-wave-svg {
+  animation-direction: reverse;
+}
+
+.ocean-wave-mid .ocean-wave-fill {
+  fill: rgba(14, 165, 233, 0.56);
+}
+
+.ocean-wave-mid .ocean-wave-foam {
+  stroke: rgba(236, 254, 255, 0.54);
+  stroke-width: 5;
+}
+
+.ocean-wave-near {
+  bottom: -12px;
+}
+
+.ocean-wave-near .ocean-wave-fill {
+  fill: rgba(14, 116, 144, 0.86);
+}
+
+.ocean-rough .ocean-wave-near .ocean-wave-foam {
+  stroke-width: 9;
+}
+
+.ocean-rough .ocean-wave-svg {
+  filter: drop-shadow(0 -12px 24px rgba(15, 23, 42, 0.24));
+}
+
+.ocean-storm-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(115deg, transparent 0 34%, rgba(255, 255, 255, 0.22) 35%, transparent 37%),
+    linear-gradient(74deg, transparent 0 58%, rgba(15, 23, 42, 0.34) 59%, transparent 62%),
+    radial-gradient(circle at 18% 18%, rgba(15, 23, 42, 0.48), transparent 32%);
+  background-size: 210px 100%, 260px 100%, 100% 100%;
+  animation: ocean-storm-sweep 3.4s linear infinite;
+  transition: opacity 700ms ease;
+}
+
+.ocean-sunset-glow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 32% 24%, rgba(253, 186, 116, 0.52), transparent 22%),
+    linear-gradient(to bottom, rgba(254, 215, 170, 0.36), transparent 54%);
+  transition: opacity 900ms ease;
+}
+
+.ocean-cloud {
+  position: absolute;
+  height: 58px;
+  pointer-events: none;
+  border-radius: 9999px;
+  background: rgba(241, 245, 249, 0.66);
+  box-shadow:
+    32px 8px 0 12px rgba(226, 232, 240, 0.56),
+    68px 2px 0 3px rgba(248, 250, 252, 0.46),
+    98px 14px 0 8px rgba(203, 213, 225, 0.42);
+  filter: blur(0.5px);
+  transition: opacity 900ms ease;
+  animation: ocean-cloud-drift 16s ease-in-out infinite;
+}
+
+.ocean-cloud-one {
+  left: 12%;
+  top: 48px;
+  width: 96px;
+}
+
+.ocean-cloud-two {
+  right: 18%;
+  top: 86px;
+  width: 118px;
+  animation-delay: -6s;
+  animation-duration: 19s;
+}
+
+.ocean-rain {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(110deg, transparent 0 44%, rgba(224, 242, 254, 0.68) 45%, transparent 47%),
+    linear-gradient(110deg, transparent 0 64%, rgba(186, 230, 253, 0.52) 65%, transparent 67%);
+  background-size: 72px 132px, 104px 148px;
+  animation: ocean-rain-fall 520ms linear infinite;
+  transition: opacity 700ms ease;
+}
+
+.ocean-smooth .ocean-wave {
+  opacity: 0.46;
+}
+
+.ocean-smooth .ocean-wave-fill {
+  fill: rgba(45, 212, 191, 0.46);
+}
+
+.ocean-smooth .ocean-wave-foam {
+  stroke: rgba(240, 253, 250, 0.42);
+  stroke-width: 3;
+}
+
+.ocean-settling .ocean-wave-near {
+  opacity: 0.76;
+}
+
+.ocean-light-ray {
+  position: absolute;
+  top: 0;
+  width: 190px;
+  height: 74%;
+  pointer-events: none;
+  background: linear-gradient(to bottom, rgba(255, 255, 255, 0.32), rgba(255, 255, 255, 0));
+  filter: blur(1px);
+  transform-origin: top center;
+  transition: opacity 700ms ease;
+}
+
+.ocean-light-ray-left {
+  left: 20%;
+  transform: rotate(13deg);
+}
+
+.ocean-light-ray-right {
+  right: 16%;
+  transform: rotate(-15deg);
+}
+
+.ocean-floating-object {
+  position: absolute;
+  z-index: 6;
+  width: 28px;
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  border-radius: 9999px;
+  color: rgba(255, 255, 255, 0.86);
+  text-shadow: 0 2px 8px rgba(15, 23, 42, 0.24);
+  transform: translate(-50%, -50%);
+  transition:
+    left 900ms ease,
+    top 900ms ease,
+    opacity 900ms ease;
+  animation: ocean-object-float 3.8s ease-in-out infinite;
+}
+
+.ocean-tap-effect {
+  position: absolute;
+  z-index: 8;
+  width: 1px;
+  height: 1px;
+  pointer-events: none;
+}
+
+.ocean-tap-effect::before {
+  content: "";
+  position: absolute;
+  left: -16px;
+  top: -16px;
+  width: 32px;
+  height: 32px;
+  border-radius: 9999px;
+  animation: ocean-touch-glow 720ms ease-out forwards;
+}
+
+.calm-tap-effect::before {
+  background: rgba(186, 255, 247, 0.65);
+  box-shadow: 0 0 32px rgba(103, 232, 249, 0.8);
+}
+
+.rushed-tap-effect::before {
+  background: rgba(253, 230, 138, 0.62);
+  box-shadow: 0 0 28px rgba(251, 191, 36, 0.72);
+}
+
+.ocean-ripple {
+  position: absolute;
+  left: -18px;
+  top: -18px;
+  width: 36px;
+  height: 36px;
+  border-radius: 9999px;
+  border: 2px solid rgba(240, 253, 250, 0.8);
+  animation: ocean-ripple 1250ms ease-out forwards;
+}
+
+.rushed-tap-effect .ocean-ripple {
+  border-color: rgba(253, 230, 138, 0.88);
+  animation-duration: 760ms;
+}
+
+.ocean-ripple-two {
+  animation-delay: 140ms;
+}
+
+.ocean-bubble {
+  position: absolute;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.82);
+  box-shadow: inset -2px -2px 4px rgba(14, 116, 144, 0.18);
+  animation: ocean-bubble-rise 1450ms ease-out forwards;
+}
+
+.rushed-tap-effect .ocean-bubble {
+  background: rgba(254, 243, 199, 0.82);
+  animation-duration: 720ms;
+}
+
+.ocean-bubble-one {
+  left: -7px;
+  top: -5px;
+  width: 9px;
+  height: 9px;
+}
+
+.ocean-bubble-two {
+  left: 8px;
+  top: -2px;
+  width: 6px;
+  height: 6px;
+  animation-delay: 110ms;
+}
+
+.ocean-bubble-three {
+  left: -1px;
+  top: 8px;
+  width: 5px;
+  height: 5px;
+  animation-delay: 210ms;
+}
+
+.ocean-splash {
+  position: absolute;
+  width: 4px;
+  height: 22px;
+  border-radius: 9999px;
+  background: rgba(254, 243, 199, 0.9);
+  opacity: 0;
+  transform-origin: center bottom;
+}
+
+.calm-tap-effect .ocean-splash {
+  display: none;
+}
+
+.rushed-tap-effect .ocean-splash {
+  animation: ocean-splash-jump 680ms ease-out forwards;
+}
+
+.ocean-splash-one {
+  left: -3px;
+  top: -18px;
+  transform: rotate(-22deg);
+}
+
+.ocean-splash-two {
+  left: 7px;
+  top: -20px;
+  height: 28px;
+}
+
+.ocean-splash-three {
+  left: 15px;
+  top: -16px;
+  transform: rotate(24deg);
+  animation-delay: 70ms;
+}
+
+.ocean-complete-scene {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 7;
+}
+
+.ocean-horizon-light {
+  position: absolute;
+  left: 50%;
+  bottom: 42%;
+  width: 54%;
+  height: 18px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.7);
+  box-shadow: 0 0 38px rgba(254, 240, 138, 0.74);
+  transform: translateX(-50%);
+  animation: ocean-horizon-arrive 900ms ease-out forwards;
+}
+
+.ocean-message-bottle {
+  position: absolute;
+  right: 20%;
+  bottom: 20%;
+  width: 46px;
+  height: 16px;
+  border-radius: 9999px 12px 12px 9999px;
+  background: linear-gradient(90deg, rgba(187, 247, 208, 0.8), rgba(255, 255, 255, 0.86));
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.12);
+  transform: rotate(-12deg);
+  animation: ocean-bottle-float 3.8s ease-in-out infinite;
+}
+
+.ocean-message-bottle::after {
+  content: "";
+  position: absolute;
+  right: -7px;
+  top: 4px;
+  width: 8px;
+  height: 8px;
+  border-radius: 3px;
+  background: rgba(180, 83, 9, 0.66);
+}
+
+.ocean-final-star {
+  position: absolute;
+  color: rgba(255, 255, 255, 0.92);
+  text-shadow: 0 0 18px rgba(255, 255, 255, 0.82);
+  animation: ocean-star-twinkle 1.8s ease-in-out infinite;
+}
+
+.ocean-final-star-one {
+  left: 58%;
+  top: 23%;
+}
+
+.ocean-final-star-two {
+  left: 74%;
+  top: 32%;
+  animation-delay: 0.45s;
+}
+
+.ocean-final-star-three {
+  left: 46%;
+  top: 34%;
+  animation-delay: 0.9s;
+}
+
+@keyframes ocean-drift {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes ocean-swell {
+  0%, 100% {
+    transform: translateY(0) scaleY(1);
+  }
+  50% {
+    transform: translateY(calc(var(--wave-height) * -0.18)) scaleY(var(--wave-scale));
+  }
+}
+
+@keyframes ocean-cloud-drift {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(22px);
+  }
+}
+
+@keyframes ocean-rain-fall {
+  0% {
+    background-position: 0 0, 0 0;
+  }
+  100% {
+    background-position: -72px 132px, -104px 148px;
+  }
+}
+
+@keyframes ocean-object-float {
+  0%, 100% {
+    transform: translate(-50%, -50%) translateY(0) rotate(-4deg);
+  }
+  50% {
+    transform: translate(-50%, -50%) translateY(var(--float-drift, 10px)) rotate(5deg);
+  }
+}
+
+@keyframes ocean-storm-sweep {
+  0% {
+    background-position: 0 0, 0 0, center;
+  }
+  100% {
+    background-position: 210px 0, -260px 0, center;
+  }
+}
+
+@keyframes ocean-splash-jump {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) scaleY(0.25);
+  }
+  18% {
+    opacity: 0.92;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-42px) scaleY(0.9);
+  }
+}
+
+@keyframes ocean-horizon-arrive {
+  0% {
+    opacity: 0;
+    transform: translateX(-50%) scaleX(0.24);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(-50%) scaleX(1);
+  }
+}
+
+@keyframes ocean-bottle-float {
+  0%, 100% {
+    transform: translateY(0) rotate(-12deg);
+  }
+  50% {
+    transform: translateY(8px) rotate(-7deg);
+  }
+}
+
+@keyframes ocean-star-twinkle {
+  0%, 100% {
+    opacity: 0.42;
+    transform: scale(0.86);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.12);
+  }
+}
+
+@keyframes ocean-touch-glow {
+  0% {
+    opacity: 0.9;
+    transform: scale(0.35);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(2.4);
+  }
+}
+
+@keyframes ocean-ripple {
+  0% {
+    opacity: 0.82;
+    transform: scale(0.4);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(4.6);
+  }
+}
+
+@keyframes ocean-bubble-rise {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) scale(0.5);
+  }
+  18% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--bubble-drift, 16px), -74px) scale(1.2);
+  }
+}
+
+.bg-calm-listening {
+  background:
+    linear-gradient(135deg, #eef2ff 0%, #ecfeff 45%, #f5f3ff 100%);
+}
+
+.bg-breathing-focus {
+  background:
+    linear-gradient(135deg, #ecfdf5 0%, #f0f9ff 52%, #f8fafc 100%);
+}
+
+.calm-listening-texture {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(115deg, transparent 0%, rgba(255, 255, 255, 0.42) 34%, transparent 68%),
+    repeating-linear-gradient(
+      155deg,
+      rgba(14, 165, 233, 0.07) 0,
+      rgba(14, 165, 233, 0.07) 1px,
+      transparent 1px,
+      transparent 42px
+    );
+  background-size: 220% 220%, 120px 120px;
+  animation: calm-listening-drift 16s ease-in-out infinite alternate;
+}
+
+.calm-listening-wash {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 18% 20%, rgba(14, 165, 233, 0.2), transparent 28%),
+    radial-gradient(circle at 82% 12%, rgba(139, 92, 246, 0.18), transparent 26%),
+    radial-gradient(circle at 50% 88%, rgba(45, 212, 191, 0.16), transparent 34%);
+  filter: blur(2px);
+  animation: calm-screen-breathe 7s ease-in-out infinite;
+}
+
+.breathing-focus-texture {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at center, rgba(16, 185, 129, 0.13), transparent 34%),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.48), transparent 34%, rgba(255, 255, 255, 0.32));
+  background-size: 100% 100%, 220% 220%;
+  animation: breathing-screen-flow 10s ease-in-out infinite;
+}
+
+.breathing-focus-wash {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 50% 42%, rgba(16, 185, 129, 0.2), transparent 28%),
+    radial-gradient(circle at 72% 72%, rgba(14, 165, 233, 0.14), transparent 30%);
+  animation: breathing-screen-pulse 6s ease-in-out infinite;
+}
+
+.calm-equalizer-bar {
+  width: 5px;
+  height: 22px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #8b5cf6, #06b6d4);
+  animation: calm-equalizer 1.15s ease-in-out infinite;
+}
+
+.breathing-focus-ring::before,
+.breathing-focus-ring::after {
+  content: "";
+  position: absolute;
+  inset: -18px;
+  border-radius: 999px;
+  border: 1px solid rgba(16, 185, 129, 0.2);
+  animation: breathing-ring-expand 4s ease-in-out infinite;
+}
+
+.breathing-focus-ring::after {
+  inset: -34px;
+  animation-delay: 0.9s;
+}
+
+@keyframes calm-listening-drift {
+  0% {
+    background-position: 0% 50%, 0 0;
+  }
+  100% {
+    background-position: 100% 50%, 80px 38px;
+  }
+}
+
+@keyframes breathing-screen-flow {
+  0%, 100% {
+    background-position: center, 0% 50%;
+  }
+  50% {
+    background-position: center, 100% 50%;
+  }
+}
+
+@keyframes breathing-screen-pulse {
+  0%, 100% {
+    opacity: 0.48;
+    transform: scale(0.98);
+  }
+  50% {
+    opacity: 0.82;
+    transform: scale(1.04);
+  }
+}
+
+@keyframes breathing-ring-expand {
+  0%, 100% {
+    opacity: 0.18;
+    transform: scale(0.96);
+  }
+  50% {
+    opacity: 0.72;
+    transform: scale(1.08);
+  }
+}
+
+@keyframes calm-screen-breathe {
+  0%, 100% {
+    opacity: 0.62;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scale(1.035);
+  }
+}
+
+@keyframes calm-equalizer {
+  0%, 100% {
+    transform: scaleY(0.42);
+    opacity: 0.55;
+  }
+  50% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
